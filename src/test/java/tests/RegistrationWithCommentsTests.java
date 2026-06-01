@@ -3,6 +3,7 @@ package tests;
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import pages.registrationPage;
 
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.text;
@@ -10,6 +11,8 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationWithCommentsTests {
+
+    registrationPage RegistrationPage = new registrationPage();
 
     @BeforeAll
     static void beforeAll() {
@@ -21,15 +24,16 @@ public class RegistrationWithCommentsTests {
     @Test
     void successfulRegistrationTest() {
         String userName = "Alex";
+        String  lastName = "Frontend";
 
-        open("/automation-practice-form");
-        $(".practice-form-wrapper").shouldHave(text("Student Registration Form"));
-        executeJavaScript("$('#fixedban').remove()");
-        executeJavaScript("$('footer').remove()");
+        RegistrationPage.openPage();
+        RegistrationPage.setFirstName("Tim");
+        RegistrationPage.setLastName("Halfiev");
+        RegistrationPage.clearFirstName();
+        RegistrationPage.setFirstName("Tima");
+        RegistrationPage.setEmail("halfievt@gmail.com");
 
-        $("#firstName").setValue(userName);
-        $("#lastName").setValue("Egorov");
-        $("#userEmail").setValue("alex@egorov.com");
+
 //        $("#gender-radio-1").click(); // wrong
 //        $("#gender-radio-3").parent().click(); // good
 //        $(byText("Other")).click(); // not very good
